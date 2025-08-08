@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    
+    <!-- Tailwind CSS -->
+     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+</head>
+<body>
+    <header>
+        <nav class="bg-emerald-800 p-4 drop-shadow-xl">
+            <div class="container mx-auto">
+                <div class="flex items-center justify-between">
+                    <div class="text-white text-lg font-bold">
+                        <a href="#">To-Do-List RevoU</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="px-[16px]">
+        <div class="max-w-lg mx-auto mt-8 bg-emerald-500 shadow-emerald-500/50 rounded-lg shadow-lg p-6">
+            <form action="">
+                <div class="flex gap-4">
+                    <div class="flex-1">
+                        <label for="task" class="block text-white font-bold mb-2">Task</label>
+                        <input type="text" id="task-input" name="task-input" class="w-full p-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-emerald-500" placeholder="Enter your task here">
+                    </div>
+                    <div class="flex-1">
+                        <label for="due-date" class="block text-white font-bold mb-2">Due Date</label>
+                        <input type="date" id="date-input" name="due-date" class="w-full p-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-emerald-500" placeholder="Enter your task here">
+                    </div>
+                    <div class="flex items-end">
+                        <button type="button" onclick="validateForm();" class="text-white bg-emerald-800 font-bold py-2 px-4 rounded-lg hover:bg-emerald-700 transition duration-200">Add</button>
+                        <!-- validateFrom ini gunanya suapaya data yang diinputkan bisa di simpan ke taskList yang ada di script.js -->
+                    </div>
+                </div>
+            </form>
+
+            <!-- Action Sesion -->
+             <section class="mt-6 flex justify-between items-center">
+                <div>
+                    <input type="date" id="filter-date" class="
+                    p-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-emerald-500 mr-3" placeholder="Filter by date">
+                    <button onclick="filterTasksByDate();" class="bg-emerald-800 text-white rounded-lg font-bold py-2 px-4 hover:bg-emerald-700 transition duration-200 ">Filter</button>
+                </div>
+                <button onclick="deleteTask();" class="bg-emerald-800 text-white rounded-lg font-bold py-2 px-4 hover:bg-emerald-700 transition duration-200 " >Delete</button>
+             </section>
+
+            <!-- Task List -->
+             <section class="mt-6">
+                <!-- List Dummy -->
+                 <div class="bg-emerald-800 rounded-lg p-4">
+                    <table id="task-list" class="w-full table-auto border-collapse mb-8">
+                        <thead>
+                            <tr class="text-left">
+                                <th class="text-left text-white font-bold">Task</th>
+                                <th  class="text-left text-white font-bold">Due Date</th>
+                                <th class="text-left text-white font-bold">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="task-list-body">
+                            <!-- Data akan diisi oleh script.js -->
+                        </tbody>
+                    </table>
+                </div>
+             </sectioni>
+
+        </div>
+    </main>
+
+    <footer>
+        <div class="text-emerald-800 text-center py-4 mt-8">
+            <p>&copy; 2023 To-Do List RevoU. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Javasript External Link -->
+     <script src="js/script.js"></script>
+</body>
+</html>
